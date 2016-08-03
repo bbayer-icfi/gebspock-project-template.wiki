@@ -40,3 +40,20 @@ Note that by default, the HtmlUnit and Firefox browser drivers are bundled as pa
     <td><strong>DEFAULT:</strong> The default browser is HtmlUnit (e.g. <code>$ mvn clean test</code>)</td>
   </tr>
 </table>
+
+### Specifying the Target Environment
+
+<code>-Dspock.run.target=<em>&lt;target-environment-name&gt;</em></code>
+
+To specify the desired target environment for the QA Automation Test execution, use the <code>spock.run.target=<em>&lt;target-environment-name&gt;</em></code> command line argument  
+(e.g. `-Dspock.run.target=qa`).
+
+#### Supported Target Environments
+
+The specific supported target environments (names and associated Base URLs) are defined in **src/test/groovy/com/express/aem/targetpages/TargetPages.groovy**.
+
+<table>
+  <tr>
+    <td><strong>DEFAULT:</strong> The default target environment is "dev" (e.g. <code>$ mvn clean test</code>)</td>
+  </tr>
+</table>
