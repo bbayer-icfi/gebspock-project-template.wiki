@@ -123,3 +123,28 @@ To specify that the given annotated tests should NOT be executed, use the <code>
 Combining the GebSpock Project Template includes and excludes command line arguments can be thought of as "run only" these tests  “except for” these tests.
 
 The GebSpock Project Template includes and excludes command line arguments can be combined to specify a very specific subset of tests.  **This is only useful for tests which have multiple annotations.**
+
+#### The Default Spock Configuration Include/Exclude Facility Algorithm
+
+The GebSpock Project Template include/exclude facility is based on set theory mathematics and is somewhat complex especially with context-based exclusion.  It is implemented in the Project’s default Spock Configuration at **src/test/resources/SpockConfig.groovy**.
+
+Here is a summary of the GebSpock Project Template include/exclude facility algorithm.
+
+1. Determine Set Of Specified Annotations To Include
+
+    1. Get the list of annotation names to include from inclusion command line argument and convert to Set Of Specified Annotations To Include
+
+2. Determine Set Of Annotations To Exclude
+
+    2. Get the list of annotation names to exclude from exclusion command line argument and convert to Set Of Specified Annotations To Exclude
+    3. Determine the Set Of Optional Context-Specific Annotations To Exclude
+        1. If the ignore context command line argument is present, Set Of Optional Context-Specific Annotations To Exclude = *empty set*
+        2. Otherwise, default and context-specific annotations are added to the Set Of Optional Context-Specific Annotations To Exclude
+    4. Adjust the Set Of Optional Context-Specific Annotations To Exclude by removing any Annotations that are in the Set Of Specified Annotations To Include
+    5. Set Of Annotations To Exclude = Set Of Specified Annotations To Exclude + Adjusted Set Of Optional Context-Specific Annotations To Exclude
+
+3. If not empty, add Set Of Specified Annotations To Include to Spock Inclusion/Exclusion Facility
+
+4. If not empty, add Set Of Annotations To Exclude to Spock Inclusion/Exclusion Facility
+
+5. Execute Tests based on Spock Inclusion/Exclusion Facility
