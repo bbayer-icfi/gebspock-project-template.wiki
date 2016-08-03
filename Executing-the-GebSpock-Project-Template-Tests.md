@@ -148,3 +148,31 @@ Here is a summary of the GebSpock Project Template include/exclude facility algo
 4. If not empty, add Set Of Annotations To Exclude to Spock Inclusion/Exclusion Facility
 
 5. Execute Tests based on Spock Inclusion/Exclusion Facility
+
+## Executing A Quick Smoke Test
+
+1. <code>mvn clean test</code>
+2. <code>mvn clean test -Dspock.run.includes=allexcludedfromhtmlunit -Dgeb.env=<em>&lt;browser-name&gt;</em></code>
+
+To execute the GepSpock Project Template Automation Tests in the shortest amount of time, a combination of the fastest but limited HtmlUnit and a full-featured, JavaScript-supporting browser like Chrome, Safari, Firefox, or PhantomJS can be used.  This approach requires two executions.  The first execution runs the tests supported by HtmlUnit and the second execution runs the remaining tests in a a full-featured, JavaScript-supporting browser using the meta-annotation name `allexcludedfromhtmlunit`.  
+
+<table>
+  <tr>
+    <td><strong>The <code>allexcludedfromhtmlunit</code> meta-annotation name does not include the <em>OnDemand</em> annotated tests</strong></td>
+  </tr>
+</table>
+
+
+To execute this quick smoke test in a given target environment, add the <code>-Dspock.run.target=<em>&lt;target-environment-name&gt;</em></code> command line argument.
+
+### Caveat
+
+Because the HtmlUnit browser does not support JavaScript, running the GebSpock Project Template Tests using this browser will not detect any issues with unaccounted for DOM manipulation by JavaScript, thus allowing tests to pass when they should not.  However running the tests in HtmlUnit and then in a full-featured JavaScript-supporting browser may provide valuable triage information.
+
+### Headless
+
+1. `mvn clean test`
+2. `mvn clean test -Dspock.run.includes=allexcludedfromhtmlunit -Dgeb.env=phantomjs`
+
+
+To execute the quick smoke test completely headless, use the PhantomJS browser provided that it has been installed on the executing machine.
