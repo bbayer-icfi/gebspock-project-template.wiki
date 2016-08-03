@@ -182,3 +182,73 @@ On MacBook Pro (Retina, 15-inch, Mid 2014) running OS X 10.10.5 (Yosemite), the 
     <td><strong>NOTE:</strong> In the example pom shown above, the <code>selenium-safari-driver</code> version is using the <code>safaridriverVersion</code> version because this Safari Driver is version 2.48.0.  Unable to find a prebuilt SafariDriver for 2.48.2</td>
   </tr>
 </table>
+
+
+### Installing PhantomJS
+
+PhantomJS is a full-featured (supports JavaScript), WebKit-based, headless Browser useful for Continuous Integration servers where a display is not available.  For more information on PhantomJS, see [http://phantomjs.org/](http://phantomjs.org/). 
+
+#### Installing PhantomJS Browser
+
+To install the latest version of the PhantomJS Browser, one could use a package manager such as homebrew on Mac OS X (e.g. $ brew install phantomjs).  PhantomJS can be downloaded from [http://phantomjs.org/download.html](http://phantomjs.org/download.html).  The PhantomJS executable must be in the local machine's executable path.
+
+For a recipes on autoloading PhantomJS, consult the following blog post: [https://dzone.com/articles/autoloading-phantomjs-geb](https://dzone.com/articles/autoloading-phantomjs-geb).  This eliminates the issue of having PhantomJS already installed and in the Path on the machine executing the tests.
+
+#### Installing PhantomJS Browser Driver GhostDriver
+
+The PhantomJS Browser Driver is GhostDriver.  GhostDriver does not need to be installed as it is a pure JavaScript implementation of the WebDriver Wire Protocol for PhantomJS.  For more information on PhantomJS and GhostDriver, see [http://www.assertselenium.com/headless-testing/getting-started-with-ghostdriver-phantomjs/](http://www.assertselenium.com/headless-testing/getting-started-with-ghostdriver-phantomjs/). 
+
+#### Known Supported Versions
+
+On MacBook Pro (Retina, 15-inch, Mid 2014) running OS X 10.10.5 (Yosemite), the following version combinations are known to work as of Monday, July 18, 2016.
+
+<table>
+  <tr>
+    <td><strong>What</strong></td>
+    <td><strong>Version</strong></td>
+  </tr>
+  <tr>
+    <td><strong>PhantomJS Browser</strong></td>
+    <td>2.1.1</td>
+  </tr>
+  <tr>
+    <td><strong>Selenium Remote Driver</strong></td>
+    <td>Same as Selenium Webdriver Version</td>
+  </tr>
+  <tr>
+    <td><strong>Selenium WebDriver</strong></td>
+    <td>2.48.2</td>
+  </tr>
+</table>
+
+
+#### Maven Configuration (pom.xml)
+```
+<properties>
+   <seleniumVersion>2.48.2</seleniumVersion>
+   <phantomjsdriverVersion>1.2.1</phantomjsdriverVersion>
+</properties>
+```
+
+```
+<dependencies>
+   <dependency>
+       <groupId>org.seleniumhq.selenium</groupId>
+       <artifactId>selenium-remote-driver</artifactId>
+       <version>${seleniumVersion}</version>
+       <scope>test</scope>
+   </dependency>
+   <dependency>
+       <groupId>com.codeborne</groupId>
+       <artifactId>phantomjsdriver</artifactId>
+       <version>${phantomjsdriverVersion}</version>
+       <scope>test</scope>
+   </dependency>
+</dependencies>
+```
+
+<table>
+  <tr>
+    <td><strong>NOTE:</strong> The official Maven GroupID for this later (latest at the time) version of PhantomJS did not work, thus this fixed forked version <code>&lt;groupId&gt;com.codeborne&lt;/groupId&gt;</code> was used</td>
+  </tr>
+</table>
