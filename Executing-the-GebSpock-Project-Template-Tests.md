@@ -98,3 +98,28 @@ There may be situations when Excluding tests by context or default is not desire
 
 To specify that context and default exclusion should disabled/ignored, use the `spock.run.excludes.context=ignore` command line argument  
 (e.g. `-Dspock.run.excludes.context=ignore`).
+
+#### Specifying Tests to Include
+
+<code>-Dspock.run.includes=<em>&lt;comma-separated-list-of-annotation-names&gt;</em></code>
+
+The inclusion mechanism in Spock can be thought of as "run only" these tests.
+
+To specify that only the given annotated tests should be executed, use the <code>spock.run.includes=<em>&lt;comma-separated-list-of-annotation-names&gt;</em></code> command line argument  
+(e.g. `-Dspock.run.includes=wip` or `-Dspock.run.includes=desktopbreakpoint,tabletbreakpoint`).
+
+#### Specifying Tests to Exclude
+
+<code>-Dspock.run.excludes=<em>&lt;comma-separated-list-of-annotation-names&gt;</em></code>
+
+The exclusion mechanism in Spock can be thought of as "run all tests except for" these tests.
+
+To specify that the given annotated tests should NOT be executed, use the <code>spock.run.excludes=<em>&lt;comma-separated-list-of-annotation-names&gt;</em></code> command line argument  
+(e.g. `-Dspock.run.excludes=endtoend` or `-Dspock.run.excludes=desktopbreakpoint,tabletbreakpoint`).
+
+#### Specifying Tests to Include and Exclude
+<code>-Dspock.run.includes=<em>&lt;includes-list&gt;</em> -Dspock.run.excludes=<em>&lt;excludes-list&gt;</em></code>
+
+Combining the GebSpock Project Template includes and excludes command line arguments can be thought of as "run only" these tests  “except for” these tests.
+
+The GebSpock Project Template includes and excludes command line arguments can be combined to specify a very specific subset of tests.  **This is only useful for tests which have multiple annotations.**
