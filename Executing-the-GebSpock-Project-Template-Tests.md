@@ -2,7 +2,7 @@
 
 <code>mvn clean test <em>&lt;command-line-arguments&gt;</em></code>
 
-To execute the GebSpock Project Template Tests locally, one must first download the GebSpock Project Template Project and meet the Execution Prerequisites.
+To execute the GebSpock Project Template Tests locally, one must first download the GebSpock Project Template Project and meet the [Execution Prerequisites](https://github.com/bbayer-icfi/gebspock-project-template/wiki/Execution-Prerequisites).
 
 To Execute the GebSpock Project Template Tests locally…
 
