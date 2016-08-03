@@ -102,7 +102,7 @@ If the Firefox browser is installed on the local machine…
 2. Change directory to the local copy of the GebSpock Project Template 
 3. Type `mvn clean test -Dgeb.env=firefox`
 
-To execute the sample tests in other preconfigured browsers, follow the instructions for that browser in the Installing Browsers And Drivers section of this documentation.
+To execute the sample tests in other preconfigured browsers, follow the instructions for that browser in the __Installing Browsers And Drivers__ section of [Execution Prerequisites](https://github.com/bbayer-icfi/gebspock-project-template/wiki/Execution-Prerequisites).
 
 # Project Repository
 
