@@ -103,3 +103,11 @@ If the Firefox browser is installed on the local machine…
 3. Type `mvn clean test -Dgeb.env=firefox`
 
 To execute the sample tests in other preconfigured browsers, follow the instructions for that browser in the Installing Browsers And Drivers section of this documentation.
+
+# Project Repository
+
+`https://github.com/bbayer-icfi/gebspock-project-template`
+
+The GebSpock Project Template source code is an independent, self-contained Maven project located in a public git repository at [https://github.com/bbayer-icfi/gebspock-project-template](https://github.com/bbayer-icfi/gebspock-project-template).
+
+This project is designed and implemented as a standalone, self-contained project but can be moved into another project, for instance in the system under test’s project.
