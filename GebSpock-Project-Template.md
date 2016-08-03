@@ -71,3 +71,35 @@ By default, the GebSpock Project Template provides several ready-to-use annotati
 ## Multiple Target Environments
 
 The GebSpock Project Template provides an extensible ability to configure and specify execution of the automated tests against different target environments.  This includes the ability to specify different base and relative URLs for the different target environments.  There is also the ability to associate unique attributes for a given relative URL.
+
+# Getting Started
+
+The GebSpock Project Template comes preconfigured with sample executing tests and can be simply downloaded or cloned from the remote repository and executed.  It can also be downloaded and customized to be used for one’s own specific GUI automation project.
+
+## Downloading and Executing
+
+The GebSpock Project Template is configured with the headless HtmlUnit as the default browser.  SInce HtmlUnit is bundled into Selenium Webdriver, no additional installation is required.  To see the sample tests execute in a browser, the Firefox browser can be specified if it is installed on the executing machine.
+
+### Cloning The GebSpock Project Template Repository
+
+    git clone https://github.com/bbayer-icfi/gebspock-project-template.git
+
+To clone the GebSpock Project Template to create a local copy, follow the instructions at [https://help.github.com/articles/cloning-a-repository/](https://help.github.com/articles/cloning-a-repository/) using the clone URL [https://github.com/bbayer-icfi/gebspock-project-template.git](https://github.com/bbayer-icfi/gebspock-project-template.git).
+
+### Executing The GebSpock Project Sample Tests
+
+     mvn clean test
+
+To execute the sample tests included in the GebSpock Project Template using the default headless HtmlUnit browser:
+
+1. Open a terminal window
+2. Change directory to the local copy of the GebSpock Project Template 
+3. Type `mvn clean test` 
+
+If the Firefox browser is installed on the local machine…
+
+1. Open a terminal window
+2. Change directory to the local copy of the GebSpock Project Template 
+3. Type `mvn clean test -Dgeb.env=firefox`
+
+To execute the sample tests in other preconfigured browsers, follow the instructions for that browser in the Installing Browsers And Drivers section of this documentation.
