@@ -123,3 +123,62 @@ On MacBook Pro (Retina, 15-inch, Mid 2014) running OS X 10.10.5 (Yosemite), the 
    </dependency>
 </dependencies>
 ```
+
+### Installing Safari
+
+#### Installing Safari Browser
+
+As of Safari 6, the Safari Browser is bundled with OS X and is only available on Mac OS X is is not available as a separate download.
+
+#### Installing Safari Browser Driver
+
+Officially, the Safari Browser Driver should be downloaded from an Apple Developer account as source code and compiled using XCode.  However, there are some blog posts describing how to download and install pre-compiled versions.  The instructions from the following blog post were used and have been found to work on MacBook Pro (Retina, 15-inch, Mid 2014) running OS X 10.10.5 [http://elementalselenium.com/tips/69-safari](http://elementalselenium.com/tips/69-safari). 
+
+#### Known Supported Versions
+
+On MacBook Pro (Retina, 15-inch, Mid 2014) running OS X 10.10.5 (Yosemite), the following version combinations are known to work as of Monday, July 18, 2016.
+
+<table>
+  <tr>
+    <td><strong>What</strong></td>
+    <td><strong>Version</strong></td>
+  </tr>
+  <tr>
+    <td><strong>Safari Browser</strong></td>
+    <td>Version 9.1.1 (10601.6.17)</td>
+  </tr>
+  <tr>
+    <td><strong>Safari Driver</strong></td>
+    <td>2.48.0</td>
+  </tr>
+  <tr>
+    <td><strong>Selenium WebDriver</strong></td>
+    <td>2.48.2</td>
+  </tr>
+</table>
+
+
+#### Maven Configuration (pom.xml)
+```
+<properties>
+   <seleniumVersion>2.48.2</seleniumVersion>
+   <safaridriverVersion>2.48.0</safaridriverVersion>
+</properties>
+```
+
+```
+<dependencies>
+   <dependency>
+       <groupId>org.seleniumhq.selenium</groupId>
+       <artifactId>selenium-safari-driver</artifactId>
+       <version>${safaridriverVersion}</version>
+       <scope>test</scope>
+   </dependency>
+</dependencies>
+```
+
+<table>
+  <tr>
+    <td><strong>NOTE:</strong> In the example pom shown above, the <code>selenium-safari-driver</code> version is using the <code>safaridriverVersion</code> version because this Safari Driver is version 2.48.0.  Unable to find a prebuilt SafariDriver for 2.48.2</td>
+  </tr>
+</table>
