@@ -69,3 +69,57 @@ On MacBook Pro (Retina, 15-inch, Mid 2014) running OS X 10.10.5 (Yosemite), the 
    </dependency>
 </dependencies>
 ```
+
+### Installing Chrome
+
+#### Installing Chrome Browser
+
+The Chrome browser can be downloaded from [https://www.google.com/chrome/browser/](https://www.google.com/chrome/browser/).  
+
+#### Installing Chrome Browser Driver
+
+To install the latest version of the Chrome Browser Driver ChromeDriver, one could use a package manager such as homebrew on Mac OS X (e.g. $ brew install chromedriver).
+
+ChromeDriver can be downloaded from [https://sites.google.com/a/chromium.org/chromedriver/downloads](https://sites.google.com/a/chromium.org/chromedriver/downloads). The ChromeDriver executable must be in the local machine's executable path.
+
+#### Known Supported Versions
+
+On MacBook Pro (Retina, 15-inch, Mid 2014) running OS X 10.10.5 (Yosemite), the following version combinations are known to work as of Monday, July 18, 2016.
+
+<table>
+  <tr>
+    <td><strong>What</strong></td>
+    <td><strong>Version</strong></td>
+  </tr>
+  <tr>
+    <td><strong>Chrome Browser</strong></td>
+    <td>51.0.2704.106 (64-bit) (latest)</td>
+  </tr>
+  <tr>
+    <td><strong>Chrome Driver</strong></td>
+    <td>2.21.371459</td>
+  </tr>
+  <tr>
+    <td><strong>Selenium WebDriver</strong></td>
+    <td>2.48.2</td>
+  </tr>
+</table>
+
+
+#### Maven Configuration (pom.xml)
+```
+<properties>
+   <seleniumVersion>2.48.2</seleniumVersion>
+</properties>
+```
+
+```
+<dependencies>
+   <dependency>
+       <groupId>org.seleniumhq.selenium</groupId>
+       <artifactId>selenium-chrome-driver</artifactId>
+       <version>${seleniumVersion}</version>
+       <scope>test</scope>
+   </dependency>
+</dependencies>
+```
