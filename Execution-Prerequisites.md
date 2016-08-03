@@ -51,3 +51,21 @@ On MacBook Pro (Retina, 15-inch, Mid 2014) running OS X 10.10.5 (Yosemite), the 
     <td>2.48.2</td>
   </tr>
 </table>
+
+#### Maven Configuration (pom.xml)
+```
+<pre><code><properties>
+   <seleniumVersion>2.48.2</seleniumVersion>
+</properties>
+```
+
+```
+<dependencies>
+   <dependency>
+       <groupId>org.seleniumhq.selenium</groupId>
+       <artifactId>selenium-firefox-driver</artifactId>
+       <version>${seleniumVersion}</version>
+       <scope>test</scope>
+   </dependency>
+</dependencies>
+```
