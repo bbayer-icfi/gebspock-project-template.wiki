@@ -57,3 +57,44 @@ The specific supported target environments (names and associated Base URLs) are 
     <td><strong>DEFAULT:</strong> The default target environment is "dev" (e.g. <code>$ mvn clean test</code>)</td>
   </tr>
 </table>
+
+### Specifying the Tests to Execute
+
+By default all "context-appropriate" tests are executed; however, command line arguments can be used to specify a subset of tagged, nee annotated tests to be executed.
+
+#### Supported Test Annotations
+
+The GebSpock Project Template uses an extensible Annotation system to tag specific tests or test suite (class).  Tests can be annotated based on system requirements or functionality or whatever is desired like frequency/priority to be executed.  Note that a tests or test suite can have multiple annotations associated with it.
+
+The Annotation system used is based on the Spock annotation system as described in the following blog post: [http://mrhaki.blogspot.com/2015/08/spocklight-including-or-excluding.html](http://mrhaki.blogspot.com/2015/08/spocklight-including-or-excluding.html) 
+
+The Annotations for this project are located at **src/test/groovy/com/express/aem/annotations**.
+
+The specific supported Annotation names and associated Annotations are defined in **src/test/groovy/com/express/aem/annotations/AnnotationsRegistry.groovy**.
+
+#### Tests Excluded By Context And By Default
+
+Automated tests that falsely fail because resources are unavailable in a particular environment (e.g. APIs or services) or rely on functionality that unavailable in a particular browser (e.g. JavaScript in HtmlUnit) give a false state of the System Under Test and provide no value.  There are also tests that should not be executed every time, generally because they consume significant resources.  Both these types of tests should be generally excluded based on context in which they are executed.
+
+The GebSpock Project Template Project uses the annotation of tests and an awareness of context such as target environment and browser to exclude tests that are known to fail or known to be invalid tests in that context unless specified to be overridden by Command Line Arguments/System Properties.  This context-based exclusion is implemented in the default Spock Configuration **src/test/resources/SpockConfig.groovy**.
+
+##### Tests Excluded By Default
+
+In addition to GebSpock Project Template Tests being excluded by context by the default Spock Configuration, there are also annotated tests excluded by default regardless of context such as *WIP* (Work In Progress) and *OnDemand* annotated tests.
+
+###### WIP Annotation
+
+The WIP annotation is used to denote tests that are *In Progress*.  This tag is primarily used in the development of the automated tests and allows the test developer to execute just these tests without executing the entire test suites.  In Test Driven Development (TDD), the WIP annotation allows a developed test to be "checked in" to the code base without executing and failing until the underlying functionality verified by the test is implemented.
+
+###### OnDemand Annotation
+
+ The OnDemand annotation is used to denote tests that should only be run on demand and not as part of the entire test suites.  Generally these tests are executed infrequently because they consume resources.
+
+##### Overriding Exclusion By Context and Default
+
+`-Dspock.run.excludes.context=ignore`
+
+There may be situations when Excluding tests by context or default is not desired (perhaps to verify that the test does fail under this condition or to examine the test fail information).  
+
+To specify that context and default exclusion should disabled/ignored, use the `spock.run.excludes.context=ignore` command line argument  
+(e.g. `-Dspock.run.excludes.context=ignore`).
